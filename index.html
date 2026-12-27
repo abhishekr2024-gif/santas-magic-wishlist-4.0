@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b22">
+<meta name="description" content="Santa's Magic Wishlist 4.0 - Create your magical Christmas wishlist!">
+<title>Santa's Magic Wishlist 4.0 🎅</title>
+
+<style>
+:root {
+  --green:#103c2e;
+  --deep:#09271e;
+  --red:#bd343c;
+  --gold:#f5ca72;
+  --cream:#fff9ed;
+  --text:#25382f;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Georgia,'Times New Roman',serif;
+  color:var(--text);
+  background:#f9f3e8;
+  overflow-x:hidden;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+.snow {
+  position:fixed;
+  top:-20px;
+  z-index:10;
+  color:white;
+  pointer-events:none;
+  animation:fall linear infinite;
+  text-shadow:0 0 5px #aaa;
+}
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(360deg)}
+}
+header {
+  background:linear-gradient(140deg,#071f18,#14543d);
+  color:white;
+  text-align:center;
+  padding:35px 16px 42px;
+  position:relative;
+  overflow:hidden;
+}
+header:after {
+  content:"✦  ❄  ✦  ❄  ✦  ❄  ✦";
+  display:block;
+  color:var(--gold);
+  margin-top:20px;
+  letter-spacing:9px;
+}
+.top-tag {
+  display:inline-block;
+  border:1px solid #e9c77b;
+  border-radius:30px;
+  padding:7px 15px;
+  color:#f9dc9c;
+  font-size:12px;
+  letter-spacing:2px;
+}
+h1 {
+  color:#ffe4a5;
+  font-size:clamp(34px,8vw,62px);
+  margin:19px 0 10px;
+  text-shadow:0 3px 12px #0008;
+}
+header p {color:#e5eddf;font-size:16px}
+.hero-buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:24px;
+}
+.btn {
+  border:0;
+  border-radius:25px;
+  padding:12px 20px;
+  font-weight:bold;
+  transition:.2s;
+}
+.btn:hover {transform:translateY(-2px)}
+.primary {background:var(--gold);color:#352512}
+.secondary {background:#ffffff18;color:white;border:1px solid #ffffff70}
+main {max-width:1050px;margin:auto;padding:25px 15px}
+.countdown {
+  background:linear-gradient(120deg,#a72e36,#711d29);
+  color:white;
+  border-radius:18px;
+  padding:22px 15px;
+  text-align:center;
+  margin-bottom:25px;
+  box-shadow:0 8px 22px #54202b20;
+}
+.countdown h2 {margin:0 0 15px;color:#ffe2a3}
+.timer {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.time-box {
+  background:#ffffff18;
+  border:1px solid #ffffff35;
+  border-radius:12px;
+  padding:10px;
+  min-width:66px;
+}
+.time-box strong {display:block;font-size:25px;color:#ffdf9a}
+.time-box span {font-size:11px}
+.section-title {
+  color:var(--green);
+  text-align:center;
+  font-size:27px;
+  margin:35px 0 20px;
+}
+.panel {
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  box-shadow:0 5px 20px #263c2d12;
+  margin-bottom:24px;
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.field {display:flex;flex-direction:column;gap:6px}
+.field.full {grid-column:1/-1}
+label {font-weight:bold;color:#365044;font-size:14px}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #d8dfd6;
+  border-radius:10px;
+  background:#fffefa;
+  color:#26392f;
+  outline:none;
+}
+input:focus,textarea:focus,select:focus {
+  border-color:#32815b;
+  box-shadow:0 0 0 3px #32815b18;
+}
+textarea {resize:vertical;min-height:85px}
+.add-button {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:14px;
+  width:100%;
+  font-weight:bold;
+  margin-top:16px;
+}
+.add-button:hover {background:#1a6044}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:15px;
+}
+.toolbar input {flex:1;min-width:150px}
+.toolbar select {width:auto;min-width:135px}
+.gift-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.gift-card {
+  border:1px solid #eee4d4;
+  background:linear-gradient(145deg,#fff,#fffaf0);
+  border-radius:16px;
+  padding:17px;
+  position:relative;
+  overflow:hidden;
+}
+.gift-icon {font-size:36px}
+.gift-card h3 {color:#28523e;margin:10px 0 5px}
+.gift-card p {font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.priority {
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:11px;
+  background:#f8e7bb;
+  color:#76531c;
+}
+.gift-actions {display:flex;gap:8px;margin-top:15px}
+.small-btn {
+  border:0;
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:12px;
+  background:#e6efe7;
+  color:#1b4b33;
+}
+.delete {background:#fbe4e4;color:#a32832}
+.empty {
+  text-align:center;
+  padding:30px 10px;
+  color:#829086;
+  grid-column:1/-1;
+}
+.letter-panel {
+  background:linear-gradient(140deg,#fff9e9,#fff);
+  border:1px solid #eed9ac;
+}
+.letter-panel textarea {min-height:150px}
+.letter-output {
+  white-space:pre-wrap;
+  background:#fffdf5;
+  padding:16px;
+  border-radius:12px;
+  line-height:1.7;
+  margin-top:15px;
+  border:1px dashed #e1c98e;
+  display:none;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+.stat {
+  text-align:center;
+  background:#eaf1e8;
+  padding:15px 5px;
+  border-radius:12px;
+}
+.stat strong {display:block;color:#20543a;font-size:25px}
+.stat span {font-size:12px}
+footer {
+  text-align:center;
+  padding:30px 15px;
+  background:#09271e;
+  color:#e8d7a9;
+  line-height:1.8;
+}
+footer small {color:#c5d2c6}
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#123b2b;
+  color:white;
+  padding:13px 20px;
+  border-radius:25px;
+  z-index:30;
+  transition:.3s;
+  max-width:90%;
+  text-align:center;
+}
+.toast.show {transform:translateX(-50%) translateY(0)}
+@media(max-width:550px) {
+  .form-grid {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  .panel {padding:16px}
+  .stats {gap:7px}
+  .stat strong {font-size:21px}
+  .toolbar select {flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top-tag">✦ THE CHRISTMAS EDITION · 4.0 ✦</div>
+  <h1>🎅 Santa's Magic Wishlist</h1>
+  <p>Dream big, wish with love, and let the Christmas magic begin!</p>
+  <div class="hero-buttons">
+    <button class="btn primary" onclick="goTo('addSection')">🎁 Create Wishlist</button>
+    <button class="btn secondary" onclick="goTo('letterSection')">✉ Write to Santa</button>
+  </div>
+</header>
+
+<main>
+
+<section class="countdown">
+  <h2>🎄 Countdown to Christmas</h2>
+  <div class="timer">
+    <div class="time-box"><strong id="days">000</strong><span>DAYS</span></div>
+    <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+    <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+    <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+  <p id="countdownMessage">The magic of Christmas is waiting!</p>
+</section>
+
+<section class="stats">
+  <div class="stat"><strong id="totalCount">0</strong><span>My Wishes</span></div>
+  <div class="stat"><strong id="highCount">0</strong><span>Top Priorities</span></div>
+  <div class="stat"><strong id="savedCount">0</strong><span>Saved Wishes</span></div>
+</section>
+
+<h2 class="section-title" id="addSection">🎁 Create Your Wishlist</h2>
+
+<section class="panel">
+  <form id="giftForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="giftName">Gift Name *</label>
+        <input id="giftName" maxlength="70" required placeholder="e.g. A new bicycle">
+      </div>
+      <div class="field">
+        <label for="giftCategory">Category</label>
+        <select id="giftCategory">
+          <option>Electronics</option>
+          <option>Toys & Games</option>
+          <option>Books</option>
+          <option>Fashion</option>
+          <option>Sports</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="giftPriority">Priority</label>
+        <select id="giftPriority">
+          <option>High</option>
+          <option selected>Medium</option>
+          <option>Low</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="giftEmoji">Gift Emoji</label>
+        <select id="giftEmoji">
+          <option>🎁</option>
+          <option>🎮</option>
+          <option>📱</option>
+          <option>🎧</option>
+          <option>📚</option>
+          <option>👟</option>
+          <option>🚲</option>
+          <option>🧸</option>
+          <option>⚽</option>
+          <option>✨</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="giftDescription">Why do you want this gift?</label>
+        <textarea id="giftDescription" maxlength="300" placeholder="Tell Santa why this gift is special..."></textarea>
+      </div>
+    </div>
+    <button class="add-button" type="submit" id="submitButton">✨ Add to My Wishlist</button>
+  </form>
+</section>
+
+<h2 class="section-title">⭐ My Magical Wishlist</h2>
+
+<section class="panel">
+  <div class="toolbar">
+    <input id="searchGift" placeholder="🔍 Search your gifts...">
+    <select id="filterCategory">
+      <option value="All">All Categories</option>
+      <option>Electronics</option>
+      <option>Toys & Games</option>
+      <option>Books</option>
+      <option>Fashion</option>
+      <option>Sports</option>
+      <option>Other</option>
+    </select>
+    <select id="filterPriority">
+      <option value="All">All Priorities</option>
+      <option>High</option>
+      <option>Medium</option>
+      <option>Low</option>
+    </select>
+  </div>
+  <div class="gift-grid" id="giftGrid">
+    <div class="empty">🎄 Your wishlist is waiting for its first magical gift!</div>
+  </div>
+  <div class="hero-buttons">
+    <button class="btn primary" onclick="shareWishlist()">📤 Share Wishlist</button>
+    <button class="btn secondary" style="background:#24563e" onclick="downloadWishlist()">⬇ Download</button>
+  </div>
+</section>
+
+<h2 class="section-title" id="letterSection">💌 A Special Letter to Santa</h2>
+
+<section class="panel letter-panel">
+  <p style="text-align:center;color:#8a6733">Dear Santa, your mailbox is open! 🎅</p>
+  <div class="field">
+    <label for="senderName">Your Name</label>
+    <input id="senderName" maxlength="60" placeholder="Enter your name">
+  </div>
+  <div class="field" style="margin-top:13px">
+    <label for="letterText">Your Christmas Letter</label>
+    <textarea id="letterText" maxlength="1500" placeholder="Dear Santa, this Christmas I wish..."></textarea>
+  </div>
+  <button class="add-button" onclick="saveLetter()">💌 Save My Letter</button>
+  <button class="add-button" style="background:#a8323b" onclick="showLetter()">📖 Read My Letter</button>
+  <div class="letter-output" id="letterOutput"></div>
+</section>
+
+</main>
+
+<footer>
+  <div style="font-size:30px">🎄 ⭐ 🎅 ⭐ 🎄</div>
+  <h2>Believe in the Magic of Christmas</h2>
+  <p>May your wishes sparkle and your heart stay full of joy!</p>
+  <small>Santa's Magic Wishlist 4.0<br>Created with ❤️ by Abhishek R 2024 GIF</small>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "santas_magic_wishlist_4_gifts";
+const LETTER_KEY = "santas_magic_wishlist_4_letter";
+
+let gifts = [];
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+function notify(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+function goTo(id) {
+  $(id).scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    gifts = Array.isArray(saved) ? saved : [];
+  } catch(error) {
+    gifts = [];
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts));
+    return true;
+  } catch(error) {
+    notify("Unable to save. Check your browser storage.");
+    return false;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+$("giftForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = $("giftName").value.trim();
+  if(!name) {
+    notify("Please enter a gift name!");
+    return;
+  }
+
+  const gift = {
+    id: editingId || (Date.now().toString() + Math.random().toString(16).slice(2)),
+    name,
+    category:$("giftCategory").value,
+    priority:$("giftPriority").value,
+    emoji:$("giftEmoji").value,
+    description:$("giftDescription").value.trim()
+  };
+
+  if(editingId) {
+    gifts = gifts.map(item => item.id === editingId ? gift : item);
+    editingId = null;
+    $("submitButton").textContent = "✨ Add to My Wishlist";
+    notify("Your gift has been updated!");
+  } else {
+    gifts.push(gift);
+    notify("Your magical wish has been added! 🎁");
+  }
+
+  if(saveData()) {
+    this.reset();
+    $("giftPriority").value = "Medium";
+    renderGifts();
+  }
+});
+
+function renderGifts() {
+  const grid = $("giftGrid");
+  const search = $("searchGift").value.toLowerCase().trim();
+  const category = $("filterCategory").value;
+  const priority = $("filterPriority").value;
+
+  const filtered = gifts.filter(gift =>
+    gift.name.toLowerCase().includes(search) &&
+    (category === "All" || gift.category === category) &&
+    (priority === "All" || gift.priority === priority)
+  );
+
+  $("totalCount").textContent = gifts.length;
+  $("highCount").textContent = gifts.filter(g => g.priority === "High").length;
+  $("savedCount").textContent = gifts.length;
+
+  if(!filtered.length) {
+    grid.innerHTML = '<div class="empty">🎁 No gifts found. Add a new magical wish!</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(gift => `
+    <article class="gift-card">
+      <div class="gift-icon">${escapeHTML(gift.emoji)}</div>
+      <h3>${escapeHTML(gift.name)}</h3>
+      <span class="priority">${escapeHTML(gift.priority)} Priority</span>
+      <p><strong>Category:</strong> ${escapeHTML(gift.category)}</p>
+      <p>${escapeHTML(gift.description || "A special Christmas wish!")}</p>
+      <div class="gift-actions">
+        <button class="small-btn" data-edit="${escapeHTML(gift.id)}">✏ Edit</button>
+        <button class="small-btn delete" data-delete="${escapeHTML(gift.id)}">🗑 Delete</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+$("giftGrid").addEventListener("click", function(event) {
+  const editButton = event.target.closest("[data-edit]");
+  const deleteButton = event.target.closest("[data-delete]");
+
+  if(editButton) editGift(editButton.dataset.edit);
+  if(deleteButton) deleteGift(deleteButton.dataset.delete);
+});
+
+function editGift(id) {
+  const gift = gifts.find(item => item.id === id);
+  if(!gift) return;
+
+  editingId = id;
+  $("giftName").value = gift.name;
+  $("giftCategory").value = gift.category;
+  $("giftPriority").value = gift.priority;
+  $("giftEmoji").value = gift.emoji;
+  $("giftDescription").value = gift.description;
+  $("submitButton").textContent = "💾 Update My Wish";
+  goTo("addSection");
+}
+
+function deleteGift(id) {
+  if(!confirm("Are you sure you want to delete this gift?")) return;
+
+  gifts = gifts.filter(item => item.id !== id);
+  saveData();
+  renderGifts();
+  notify("Gift removed from your wishlist.");
+}
+
+$("searchGift").addEventListener("input", renderGifts);
+$("filterCategory").addEventListener("change", renderGifts);
+$("filterPriority").addEventListener("change", renderGifts);
+
+function wishlistText() {
+  if(!gifts.length) return "My Christmas Wishlist is currently empty!";
+
+  return "🎅 SANTA'S MAGIC WISHLIST 4.0\n\n" +
+    gifts.map((gift,index) =>
+      `${index+1}. ${gift.emoji} ${gift.name}\nCategory: ${gift.category}\nPriority: ${gift.priority}\n${gift.description}`
+    ).join("\n\n") +
+    "\n\nCreated by Abhishek R 2024 GIF ❤️";
+}
+
+async function shareWishlist() {
+  const text = wishlistText();
+
+  if(navigator.share) {
+    try {
+      await navigator.share({title:"My Christmas Wishlist",text});
+    } catch(error) {
+      if(error.name !== "AbortError") notify("Sharing was cancelled or unavailable.");
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      notify("Wishlist copied! You can paste and share it.");
+    } catch(error) {
+      notify("Sharing is unavailable in this browser.");
+    }
+  }
+}
+
+function downloadWishlist() {
+  const blob = new Blob([wishlistText()],{type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "my-christmas-wishlist.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  notify("Your wishlist download has started!");
+}
+
+function saveLetter() {
+  const name = $("senderName").value.trim();
+  const letter = $("letterText").value.trim();
+
+  if(!name || !letter) {
+    notify("Please enter your name and letter!");
+    return;
+  }
+
+  try {
+    localStorage.setItem(LETTER_KEY, JSON.stringify({name,letter}));
+    notify("Your letter has been saved! 💌");
+  } catch(error) {
+    notify("Unable to save your letter.");
+  }
+}
+
+function showLetter() {
+  try {
+    const data = JSON.parse(localStorage.getItem(LETTER_KEY) || "null");
+    if(!data) {
+      notify("You haven't saved a letter yet!");
+      return;
+    }
+
+    $("letterOutput").textContent =
+      "Dear Santa,\n\n" + data.letter +
+      "\n\nWith love,\n" + data.name;
+    $("letterOutput").style.display = "block";
+  } catch(error) {
+    notify("Unable to read your saved letter.");
+  }
+}
+
+function updateCountdown() {
+  const now = new Date();
+  let target = new Date(now.getFullYear(),11,25,0,0,0);
+
+  if(now >= target) {
+    target = new Date(now.getFullYear()+1,11,25,0,0,0);
+  }
+
+  const diff = Math.max(0,target-now);
+  const days = Math.floor(diff/86400000);
+  const hours = Math.floor((diff%86400000)/3600000);
+  const minutes = Math.floor((diff%3600000)/60000);
+  const seconds = Math.floor((diff%60000)/1000);
+
+  $("days").textContent = String(days).padStart(3,"0");
+  $("hours").textContent = String(hours).padStart(2,"0");
+  $("minutes").textContent = String(minutes).padStart(2,"0");
+  $("seconds").textContent = String(seconds).padStart(2,"0");
+  $("countdownMessage").textContent =
+    now.getMonth()===11 && now.getDate()===25
+      ? "Merry Christmas! 🎄"
+      : "Every second brings us closer to Christmas! ✨";
+}
+
+function createSnow() {
+  const symbols = ["❄","❅","✧","•"];
+
+  for(let i=0;i<35;i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    snow.style.left = Math.random()*100+"vw";
+    snow.style.opacity = .35+Math.random()*.55;
+    snow.style.fontSize = (8+Math.random()*14)+"px";
+    snow.style.animationDuration = (7+Math.random()*12)+"s";
+    snow.style.animationDelay = (-Math.random()*15)+"s";
+    document.body.appendChild(snow);
+  }
+}
+
+loadData();
+renderGifts();
+createSnow();
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
